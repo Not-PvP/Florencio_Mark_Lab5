@@ -50,6 +50,11 @@ class MembershipCardScreen extends StatelessWidget {
                 width: 36,
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
+              errorWidget: (context, url, error) => const Icon(
+                Icons.broken_image_outlined,
+                color: Colors.white70,
+                size: 28,
+              ),
             ),
             const SizedBox(width: 12),
             Text(
@@ -96,6 +101,17 @@ class MembershipCardScreen extends StatelessWidget {
                             child: const Center(
                               child: CircularProgressIndicator(
                                   color: Colors.white),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            height: 170,
+                            color: Colors.blue.shade700,
+                            child: const Center(
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                color: Colors.white70,
+                                size: 40,
+                              ),
                             ),
                           ),
                         ),
@@ -147,6 +163,17 @@ class MembershipCardScreen extends StatelessWidget {
                                         child: Center(
                                             child:
                                                 CircularProgressIndicator()),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Container(
+                                        width: 100,
+                                        height: 100,
+                                        color: Colors.grey.shade300,
+                                        child: Icon(
+                                          Icons.person,
+                                          color: Colors.grey.shade600,
+                                          size: 48,
+                                        ),
                                       ),
                                     ),
                                   ),
